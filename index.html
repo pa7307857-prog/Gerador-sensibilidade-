@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SENSI FF PRO 2026</title>
+<style>
+:root{--bg:#070a11;--card:#111827;--line:#27364c;--orange:#ff7100;--gold:#ffd166;--txt:#f5f7fb;--muted:#9caec5}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#202a40,#070a11 60%);color:var(--txt);font:15px system-ui,Segoe UI,Roboto,sans-serif}
+.app{max-width:760px;margin:auto;padding:16px 14px 36px}.hero,.panel{border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#151f31,#0c111b);padding:20px;margin-bottom:14px}
+.hero{border-color:#49301e;background:linear-gradient(130deg,#2b190b,#151c2b 70%)}.badge{font-size:11px;font-weight:900;letter-spacing:1.5px;color:#ffb36b;background:#4a260c;border-radius:99px;padding:6px 10px}
+h1{font-size:clamp(29px,7vw,44px);line-height:1;margin:15px 0 8px}h1 em{font-style:normal;color:var(--orange)}p{color:var(--muted);line-height:1.5;margin:7px 0}h2{font-size:18px;margin:0 0 15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field label{display:block;font-size:13px;color:#b9c7da;margin:0 0 7px}
+select,input[type=number]{width:100%;padding:12px;border-radius:11px;background:#080e18;color:#fff;border:1px solid #304058;font-size:15px}
+.rangehead{display:flex;justify-content:space-between;margin:14px 0 6px;color:#c3cee0}.rangehead b{color:var(--gold)}input[type=range]{width:100%;accent-color:var(--orange)}
+button{cursor:pointer}.btn{width:100%;border:0;border-radius:13px;padding:15px;font-size:15px;font-weight:900;margin-top:13px;background:linear-gradient(90deg,#ff7100,#ffd166);color:#1b1005}
+.btn.alt{background:#202d42;border:1px solid #354660;color:#f0f5ff}.minirow{display:flex;gap:8px;flex-wrap:wrap}.mini{border:1px solid #354660;background:#1b273a;color:#e4edfc;border-radius:10px;padding:10px 12px}
+.screen{display:none}.screen.active{display:block}.topline{display:flex;align-items:center;gap:10px;margin-bottom:13px}.back{background:#1d2a3e;border:1px solid #34465f;color:#fff;padding:9px 12px;border-radius:10px;font-weight:700}
+.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{border:1px solid #2b3b52;border-radius:14px;background:#080e17;padding:15px}.stat small{display:block;color:#91a3bc;font-size:12px}.stat strong{display:block;font-size:clamp(27px,7vw,35px);color:#ffb33d;margin-top:3px}
+.profile{border:1px solid #47301d;background:#24180d;border-radius:13px;padding:13px;margin-bottom:13px}.profile b{color:#ffb96a}.note{font-size:12px}.toast{color:#a8f0c4;font-size:13px;min-height:18px}footer{text-align:center;color:#69788e;font-size:12px;padding:10px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}.hero,.panel{padding:17px}.statgrid{gap:8px}.stat{padding:12px}}
+</style></head><body><main class="app">
+<header class="hero"><span class="badge">⚡ PRO CONFIGURADOR • 2026</span><h1>SENSI FF <em>PRO</em></h1><p>Crie um perfil de sensibilidade para testar no Free Fire. Cada geração calcula uma nova combinação e abre uma tela exclusiva de resultado.</p></header>
+
+<section id="setup" class="screen active">
+<div class="panel"><h2>🎮 Montar perfil</h2><div class="grid">
+<div class="field"><label>Modo de jogo</label><select id="mode"><option value="capa">Capa / Headshot</option><option value="1v4">1v4 / Clutch</option><option value="rank">Ranqueada</option><option value="cs">CS / Contra Squad</option><option value="prec">Precisão / controle</option></select></div>
+<div class="field"><label>Arma preferida</label><select id="weapon"><option>UMP</option><option>Desert Eagle</option><option>MP40</option><option>M1887</option><option>AWM</option><option>AK</option><option>SCAR</option><option>FAMAS</option><option>Geral / todas</option></select></div>
+<div class="field"><label>Celular</label><select id="device"><option value="entry">Básico / 2–3 GB</option><option value="mid" selected>Intermediário / 4–6 GB</option><option value="top">Avançado / 8 GB+</option></select></div>
+<div class="field"><label>Estilo de puxada</label><select id="style"><option value="short">Curta</option><option value="balanced" selected>Equilibrada</option><option value="long">Longa</option></select></div>
+<div class="field"><label>Dedos</label><select id="fingers"><option value="2">2 dedos</option><option value="3">3 dedos</option><option value="4">4 dedos</option></select></div>
+<div class="field"><label>Estabilidade desejada</label><select id="stability"><option value="fast">Mais rápida</option><option value="balanced" selected>Equilibrada</option><option value="stable">Mais estável</option></select></div>
+</div>
+<div class="rangehead"><label>Tamanho da tela</label><b id="screenVal">6.5"</b></div><input id="screen" type="range" min="5.4" max="7.2" step=".1" value="6.5">
+<div class="rangehead"><label>Agressividade</label><b id="aggVal">72%</b></div><input id="agg" type="range" min="20" max="100" value="72">
+<div class="rangehead"><label>Personalização</label><b id="customVal">50%</b></div><input id="custom" type="range" min="0" max="100" value="50">
+<button class="btn" onclick="generate()">🚀 GERAR SENSI PRO</button>
+<p class="note">As configurações são sugestões de teste, não valores oficiais nem garantia de capa. O app não modifica o jogo.</p></div>
+<div class="panel"><h2>✨ Atalhos de perfil</h2><div class="minirow"><button class="mini" onclick="preset('rush')">Rush / 1v4</button><button class="mini" onclick="preset('head')">Puxar capa</button><button class="mini" onclick="preset('control')">Controle</button></div></div>
+</section>
+
+<section id="result" class="screen">
+<div class="topline"><button class="back" onclick="showSetup()">← Voltar</button><span class="badge">RESULTADO GERADO</span></div>
+<div class="panel"><h2>🎯 Sua sensi personalizada</h2><div class="profile"><b id="profileName">Perfil PRO</b><p id="profileDesc">Combinação gerada para seu estilo.</p><small id="generation">Geração #1</small></div>
+<div class="statgrid">
+<div class="stat"><small>Geral</small><strong id="vGeneral">—</strong></div><div class="stat"><small>Ponto vermelho</small><strong id="vRed">—</strong></div>
+<div class="stat"><small>Mira 2x</small><strong id="v2">—</strong></div><div class="stat"><small>Mira 4x</small><strong id="v4">—</strong></div>
+<div class="stat"><small>Mira AWM</small><strong id="vAwm">—</strong></div><div class="stat"><small>Olhadinha</small><strong id="vLook">—</strong></div>
+<div class="stat"><small>DPI opcional*</small><strong id="vDpi">—</strong></div><div class="stat"><small>Botão tiro</small><strong id="vFire">—</strong></div>
+</div><button class="btn" onclick="copyResult()">📋 COPIAR SENSI</button><button class="btn alt" onclick="generate()">🔄 GERAR OUTRA SENSI</button><button class="btn alt" onclick="showSetup()">⚙️ EDITAR MEU PERFIL</button><div class="toast" id="toast" aria-live="polite"></div><p class="note">*DPI é ajuste opcional do Android, não uma opção interna garantida do Free Fire. Alterar DPI pode afetar outros elementos do sistema; anote o padrão antes de mexer.</p></div>
+<div class="panel"><h2>🛠️ Microajuste rápido</h2><p>Mira passando da cabeça: reduza Geral/Ponto vermelho de 3 a 5. Mira ficando abaixo: suba 3 a 5. Teste uma mudança por vez no treinamento.</p></div>
+</section>
+<footer>Projeto independente • Free Fire é marca de seus respectivos proprietários</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);let generation=0,last=null;
+$('screen').addEventListener('input',()=>$('screenVal').textContent=Number($('screen').value).toFixed(1)+'"');
+$('agg').addEventListener('input',()=>$('aggVal').textContent=$('agg').value+'%');
+$('custom').addEventListener('input',()=>$('customVal').textContent=$('custom').value+'%');
+function clamp(n){return Math.max(0,Math.min(200,Math.round(n)))}
+function show(id){$('setup').classList.remove('active');$('result').classList.remove('active');$(id).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function showSetup(){show('setup')}
+function generate(){
+ generation++;let mode=$('mode').value,weapon=$('weapon').value,dev=$('device').value,style=$('style').value,stab=$('stability').value;
+ let agg=+$('agg').value,custom=+$('custom').value,screen=+$('screen').value,f=+$('fingers').value;
+ // Small per-generation variation deliberately keeps each generated profile fresh.
+ let jitter=Math.floor(Math.random()*11)-5;
+ let base=mode==='prec'?119:mode==='1v4'?174:mode==='cs'?164:mode==='rank'?155:183;
+ base+=(dev==='entry'?-10:dev==='top'?4:0)+(style==='short'?-13:style==='long'?8:0);
+ base+=(agg-72)*.24+(6.5-screen)*4+(f-2)*2+(custom-50)*.12+jitter;
+ if(stab==='stable')base-=9;if(stab==='fast')base+=7;
+ let g=clamp(base),red=clamp(base-13),m2=clamp(base-29),m4=clamp(base-47),awm=clamp(base-70),look=clamp(base-8);
+ if(weapon==='Desert Eagle'){red=clamp(red+5);g=clamp(g+2)}
+ if(['UMP','MP40','M1887'].includes(weapon)){g=clamp(g+3);red=clamp(red+2)}
+ if(weapon==='AWM'){awm=clamp(awm+7);m4=clamp(m4-5)}
+ let dpi=(dev==='entry'?390:dev==='mid'?440:485)+(style==='long'?15:style==='short'?-12:0)+(f-2)*5+(stab==='stable'?-10:0);
+ let fire=agg>=82?49:agg>=60?46:43;
+ last={mode,weapon,dev,style,stab,g,red,m2,m4,awm,look,dpi,fire,generation};
+ $('vGeneral').textContent=g;$('vRed').textContent=red;$('v2').textContent=m2;$('v4').textContent=m4;$('vAwm').textContent=awm;$('vLook').textContent=look;$('vDpi').textContent=dpi;$('vFire').textContent=fire+'%';
+ $('profileName').textContent='Perfil '+mode.toUpperCase()+' • '+weapon;
+ $('profileDesc').textContent=(dev==='entry'?'Celular básico':dev==='mid'?'Celular intermediário':'Celular avançado')+' | '+style+' | '+f+' dedos | '+(stab==='stable'?'estável':stab==='fast'?'rápida':'equilibrada');
+ $('generation').textContent='Geração #'+generation+' • combinação renovada';$('toast').textContent='';
+ show('result');
+}
+function preset(p){if(p==='rush'){$('mode').value='1v4';$('agg').value=88;$('style').value='long';$('stability').value='fast'}
+ if(p==='head'){$('mode').value='capa';$('agg').value=85;$('style').value='long';$('stability').value='balanced'}
+ if(p==='control'){$('mode').value='prec';$('agg').value=48;$('style').value='short';$('stability').value='stable'}
+ $('aggVal').textContent=$('agg').value+'%';generate()}
+function copyResult(){if(!last)return;let t=`SENSI FF PRO 2026 • Geração #${last.generation}\nModo: ${last.mode} | Arma: ${last.weapon}\nGeral: ${last.g}\nPonto vermelho: ${last.red}\n2x: ${last.m2}\n4x: ${last.m4}\nAWM: ${last.awm}\nOlhadinha: ${last.look}\nDPI opcional: ${last.dpi}\nBotão de tiro: ${last.fire}%\nSugestão de teste; ajuste no treinamento.`;
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(()=>$('toast').textContent='Copiado para a área de transferência!').catch(()=>fallback(t));else fallback(t)}
+function fallback(t){let a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');$('toast').textContent='Configuração copiada!'}catch(e){$('toast').textContent=t}a.remove()}
+</script></body></html>
